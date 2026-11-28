@@ -1901,13 +1901,17 @@
         function saveAttendanceEdit() {
             if(!globalEditedAttendance || globalEditedAttendance.length === 0) return;
             for(let i=0; i<globalEditedAttendance.length; i++) {
+                // 🆕 AMANKAN MEMORI RINCIAN TELAT SEBELUM DITIMPA
+                let oldDetail = globalEditedAttendance[i].detailTelat || []; 
+                
                 globalEditedAttendance[i] = {
                     nama: document.getElementById(`edit_nama_${i}`).value,
                     hadir: parseInt(document.getElementById(`edit_hadir_${i}`).value) || 0,
                     sakit: parseInt(document.getElementById(`edit_sakit_${i}`).value) || 0,
                     izin: parseInt(document.getElementById(`edit_izin_${i}`).value) || 0,
                     alpa: parseInt(document.getElementById(`edit_alpa_${i}`).value) || 0,
-                    totalPotongan: parseInt(document.getElementById(`edit_denda_${i}`).value) || 0
+                    totalPotongan: parseInt(document.getElementById(`edit_denda_${i}`).value) || 0,
+                    detailTelat: oldDetail // 🆕 BAWA KEMBALI MEMORINYA KE SINI
                 };
             }
             showToast('Data Staging Tersimpan. Siap untuk diexport.', 'success'); closeModal('edit-attendance-modal');
